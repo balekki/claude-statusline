@@ -18,6 +18,11 @@ open PR for the branch (green approved / red changes requested), 5-hour and 7-da
 - **Stop**: macOS notification + sound with the start of the answer, only when Terminal is not in front.
 - **permission_prompt**: notification + sound whenever Claude waits for approval.
 
+## Tab title (`hooks/tab-title.sh`)
+
+Terminal tab shows `💤 / ⏳ / ✅ / 🔔 <project>` (idle, working, done, waiting for approval).
+Claude Code's own title is turned off with `CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1`.
+
 ## Theme (`themes/dikyer.json`)
 
 Dark theme in the same palette as the status line.
