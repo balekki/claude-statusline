@@ -6,16 +6,33 @@ input=$(cat)
 event=$(jq -r '.hook_event_name // empty' <<<"$input")
 proj=$(basename "$(jq -r '.cwd // empty' <<<"$input")")
 
+# Match the icons to this tab's current animation style (set by tab-title.sh).
+style=""
+p=$PPID
+while [ -n "$p" ] && [ "$p" -gt 1 ]; do
+  t=$(ps -o tty= -p "$p" 2>/dev/null | tr -d ' ')
+  if [ -n "$t" ] && [ "$t" != "??" ]; then
+    f=~/.claude/hooks/.tabstate/$t; [ -f "$f" ] && style=$(sed -n 's/^style=//p' "$f"); break
+  fi
+  p=$(ps -o ppid= -p "$p" 2>/dev/null | tr -d ' ')
+done
+case "$style" in
+  moon) done_ic="🌕"; perm_ic="🌘" ;;
+  eq)   done_ic="▁▂▃▅▇"; perm_ic="▇▇▇▇" ;;
+  star) done_ic="✨"; perm_ic="🟠" ;;
+  *)    done_ic="✨"; perm_ic="🟠" ;;
+esac
+
 front=$(lsappinfo info -only bundleid "$(lsappinfo front)" 2>/dev/null | sed -n 's/.*bundleID="\(.*\)".*/\1/p')
 
 case "$event" in
   Stop)
     [ "$front" = "com.apple.Terminal" ] && exit 0
     msg=$(jq -r '.last_assistant_message // "İş bitti."' <<<"$input" | tr '\n' ' ' | sed 's/[*`#]//g' | cut -c1-140)
-    title="✦ Claude bitirdi · $proj"; sound="Glass" ;;
+    title="$done_ic Claude bitirdi · $proj"; sound="Glass" ;;
   Notification)
     msg=$(jq -r '.message // "Claude seni bekliyor."' <<<"$input")
-    title="◈ Claude izin istiyor · $proj"; sound="Ping" ;;
+    title="$perm_ic Claude izin istiyor · $proj"; sound="Ping" ;;
   *) exit 0 ;;
 esac
 
