@@ -2,6 +2,8 @@
 
 Claude Code setup for macOS Apple Terminal: status line, notifications, theme, spinner verbs.
 
+**Live page: https://balekki.github.io/claude-statusline/**
+
 ```
 Opus 5.5 │ project │ wt:name │ branch* │ 10m │ 72k/1.0M 18% │ +66 −0 │ $0.64 │ cache 38m │ PR #12 │ 5h 9% │ 7d 3% ↻Fri 00:00
 ```
