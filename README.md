@@ -8,6 +8,8 @@ Opus 5.5 │ project │ wt:name │ branch* │ 10m │ 72k/1.0M 18% │ +66 �
 
 ## Status line (`statusline-command.sh`)
 
+While Claude works, the tab animation also plays at the start of the line (moon / equalizer + timer, or ✦ running through the project name); it blinks `● izin bekliyor` while waiting for approval. Refreshes every second; one jq call per run and git info cached for 5 s.
+
 Model, project folder, git worktree, branch (`*` when dirty), session time, context tokens
 (green/amber/red, `⚠ compact yakın` at 80%+), lines changed, session cost, prompt cache
 (minutes until it expires, or `cache soğuk ↻71k` when the next message must re-read context),

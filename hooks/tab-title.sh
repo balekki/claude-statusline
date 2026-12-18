@@ -19,12 +19,19 @@ done
 
 S=~/.claude/hooks/.tabstate; mkdir -p "$S"; F="$S/$(basename "$tty")"
 pid=""; style=""; start=""; mode=""
+# Hooks can fire at the same time; take a per-tab lock so they run one after another.
+L="$F.lock"; n=0
+until mkdir "$L" 2>/dev/null; do
+  n=$((n + 1)); [ "$n" -gt 40 ] && { rm -rf "$L"; continue; }; sleep 0.05
+done
+trap 'rmdir "$L" 2>/dev/null' EXIT
 [ -f "$F" ] && . "$F"
 save() { printf 'pid=%s\nstyle=%s\nstart=%s\nmode=%s\n' "$pid" "$style" "$start" "$mode" > "$F"; }
-stop_anim() { [ -n "$pid" ] && kill "$pid" 2>/dev/null; pid=""; }
+stop_anim() { pkill -f "tab-anim.sh $tty " 2>/dev/null; pid=""; }
 run_anim() {
   nohup bash "$ANIM" "$tty" "$style" "$1" "$proj" "$start" "$owner" >/dev/null 2>&1 </dev/null &
   pid=$!; mode=$1; save
+  sleep 0.05
 }
 title() { printf '\033]0;%s\007' "$1" > "$tty"; }
 
