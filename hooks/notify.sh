@@ -12,7 +12,7 @@ case "$event" in
   Stop)
     [ "$front" = "com.apple.Terminal" ] && exit 0
     msg=$(jq -r '.last_assistant_message // "İş bitti."' <<<"$input" | tr '\n' ' ' | sed 's/[*`#]//g' | cut -c1-140)
-    title="✅ Claude bitirdi · $proj"; sound="Glass" ;;
+    title="✦ Claude bitirdi · $proj"; sound="Glass" ;;
   Notification)
     msg=$(jq -r '.message // "Claude seni bekliyor."' <<<"$input")
     title="🔔 Claude izin istiyor · $proj"; sound="Ping" ;;

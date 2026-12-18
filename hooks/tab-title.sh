@@ -9,7 +9,7 @@ proj=$(basename "$(jq -r '.cwd // empty' <<<"$input")")
 case "$event" in
   SessionStart)     icon="💤" ;;
   UserPromptSubmit) icon="⏳" ;;
-  Stop)             icon="✅" ;;
+  Stop)             icon="✦" ;;
   Notification)     [ "$ntype" = "permission_prompt" ] && icon="🔔" || exit 0 ;;
   *) exit 0 ;;
 esac
