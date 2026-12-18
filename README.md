@@ -20,7 +20,7 @@ open PR for the branch (green approved / red changes requested), 5-hour and 7-da
 
 ## Tab title (`hooks/tab-title.sh`)
 
-Terminal tab shows `💤 / ⏳ / ✦ / 🔔 <project>` (idle, working, done, waiting for approval).
+Terminal tab shows `☾ / ✧ / ✦ / ◈ <project>` (idle, working, done, waiting for approval).
 Claude Code's own title is turned off with `CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1`.
 
 ## Notification icon (`notifier/`)

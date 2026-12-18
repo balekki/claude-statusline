@@ -15,7 +15,7 @@ case "$event" in
     title="✦ Claude bitirdi · $proj"; sound="Glass" ;;
   Notification)
     msg=$(jq -r '.message // "Claude seni bekliyor."' <<<"$input")
-    title="🔔 Claude izin istiyor · $proj"; sound="Ping" ;;
+    title="◈ Claude izin istiyor · $proj"; sound="Ping" ;;
   *) exit 0 ;;
 esac
 

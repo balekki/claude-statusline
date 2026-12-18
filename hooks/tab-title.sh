@@ -7,10 +7,10 @@ ntype=$(jq -r '.notification_type // empty' <<<"$input")
 proj=$(basename "$(jq -r '.cwd // empty' <<<"$input")")
 
 case "$event" in
-  SessionStart)     icon="💤" ;;
-  UserPromptSubmit) icon="⏳" ;;
+  SessionStart)     icon="☾" ;;
+  UserPromptSubmit) icon="✧" ;;
   Stop)             icon="✦" ;;
-  Notification)     [ "$ntype" = "permission_prompt" ] && icon="🔔" || exit 0 ;;
+  Notification)     [ "$ntype" = "permission_prompt" ] && icon="◈" || exit 0 ;;
   *) exit 0 ;;
 esac
 
