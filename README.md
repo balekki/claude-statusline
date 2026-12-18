@@ -20,7 +20,7 @@ open PR for the branch (green approved / red changes requested), 5-hour and 7-da
 
 ## Tab title (`hooks/tab-title.sh`)
 
-Terminal tab shows `☾ / ✧ / ✦ / ◈ <project>` (idle, working, done, waiting for approval).
+Live tab title: while Claude works a random animation runs (🌑🌒🌓 moon cycle, ▂▅▇▃ equalizer, or ✦ shooting across the project name) with a running timer; it blinks while waiting for approval and settles on `🌕 / ▁▂▃▅▇ / ✨ project · bitti 3m` when done. `hooks/tab-demo.sh` plays all styles.
 Claude Code's own title is turned off with `CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1`.
 
 ## Notification icon (`notifier/`)

@@ -70,6 +70,16 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/tab-title.sh"
+          }
+        ]
+      }
     ]
   }
 }
