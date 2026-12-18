@@ -23,6 +23,11 @@ open PR for the branch (green approved / red changes requested), 5-hour and 7-da
 Terminal tab shows `💤 / ⏳ / ✅ / 🔔 <project>` (idle, working, done, waiting for approval).
 Claude Code's own title is turned off with `CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1`.
 
+## Notification icon (`notifier/`)
+
+Small `ClaudeNotify.app` (Swift, UserNotifications) so notifications show a custom icon instead of
+Script Editor. Build with `notifier/build.sh` (installs to `~/Applications`). On first run allow notifications.
+
 ## Theme (`themes/dikyer.json`)
 
 Dark theme in the same palette as the status line.

@@ -19,7 +19,12 @@ case "$event" in
   *) exit 0 ;;
 esac
 
-osascript -e 'on run argv
+APP=~/Applications/ClaudeNotify.app/Contents/MacOS/ClaudeNotify
+if [ -x "$APP" ]; then
+  "$APP" "$title" "$msg" "$sound" >/dev/null 2>&1
+else
+  osascript -e 'on run argv
   display notification (item 1 of argv) with title (item 2 of argv) sound name (item 3 of argv)
 end run' -- "$msg" "$title" "$sound" >/dev/null 2>&1
+fi
 exit 0
