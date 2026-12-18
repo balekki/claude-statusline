@@ -1,0 +1,21 @@
+{
+  "name": "Dikyer",
+  "base": "dark",
+  "overrides": {
+    "claude": "#d7af87",
+    "claudeShimmer": "#f0d2b0",
+    "success": "#87d787",
+    "error": "#ff5f5f",
+    "warning": "#ffaf5f",
+    "permission": "#5fafff",
+    "permissionShimmer": "#9fd0ff",
+    "planMode": "#af87ff",
+    "autoAccept": "#d787d7",
+    "promptBorder": "#585858",
+    "promptBorderShimmer": "#8a8a8a",
+    "suggestion": "#5fafff",
+    "merged": "#af87ff",
+    "rate_limit_fill": "#d7af87",
+    "rate_limit_empty": "#3a3a3a"
+  }
+}

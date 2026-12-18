@@ -1,14 +1,26 @@
 # claude-statusline
 
-Bash status line for Claude Code (macOS).
+Claude Code setup for macOS Apple Terminal: status line, notifications, theme, spinner verbs.
 
 ```
-Opus 5.5 │ project │ wt:name │ branch* │ 5m │ 72k/1.0M 18% │ +66 −0 │ $0.64 │ 5h 9% │ 7d 3% ↻Fri 00:00
+Opus 5.5 │ project │ wt:name │ branch* │ 10m │ 72k/1.0M 18% │ +66 −0 │ $0.64 │ cache 38m │ PR #12 │ 5h 9% │ 7d 3% ↻Fri 00:00
 ```
 
-Shows: model, project folder, git worktree, branch (+ `*` when dirty), session time,
-context tokens (green/amber/red, `⚠ compact yakın` at 80%+), lines changed, session cost,
-5-hour and 7-day rate limits with weekly reset time.
+## Status line (`statusline-command.sh`)
+
+Model, project folder, git worktree, branch (`*` when dirty), session time, context tokens
+(green/amber/red, `⚠ compact yakın` at 80%+), lines changed, session cost, prompt cache
+(minutes until it expires, or `cache soğuk ↻71k` when the next message must re-read context),
+open PR for the branch (green approved / red changes requested), 5-hour and 7-day limits with weekly reset.
+
+## Notifications (`hooks/notify.sh`)
+
+- **Stop**: macOS notification + sound with the start of the answer, only when Terminal is not in front.
+- **permission_prompt**: notification + sound whenever Claude waits for approval.
+
+## Theme (`themes/dikyer.json`)
+
+Dark theme in the same palette as the status line.
 
 ## Install
 
@@ -16,11 +28,12 @@ Requires `jq` and `git`.
 
 ```bash
 cp statusline-command.sh ~/.claude/
-chmod +x ~/.claude/statusline-command.sh
+mkdir -p ~/.claude/hooks ~/.claude/themes
+cp hooks/notify.sh ~/.claude/hooks/
+cp themes/dikyer.json ~/.claude/themes/
 ```
 
-Add to `~/.claude/settings.json`:
+Merge `settings-snippet.json` into `~/.claude/settings.json`.
 
-```json
-"statusLine": { "type": "command", "command": "bash ~/.claude/statusline-command.sh" }
-```
+Apple Terminal cannot send Shift+Enter. For a newline use `Ctrl+J`, `\` + Enter, or run
+`/terminal-setup` once and use `Option+Enter`.

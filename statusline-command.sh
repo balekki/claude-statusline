@@ -75,6 +75,30 @@ fi
 cost=$(get '.cost.total_cost_usd')
 [ -n "$cost" ] && parts+=("$(C "$gold" "$(awk -v c="$cost" 'BEGIN{printf "$%.2f", c}')")")
 
+# Prompt cache: warm -> minutes until it expires, cold -> tokens the next message must re-read
+cw=$(jq -r '.prompt_cache.warm | tostring' <<<"$input"); seen=$(get '.prompt_cache.caching_observed')
+if [ "$cw" = "true" ]; then
+  exp=$(get '.prompt_cache.expires_at')
+  if [ -n "$exp" ]; then
+    left=$(( (${exp%.*} - $(date +%s)) / 60 )); [ "$left" -lt 0 ] && left=0
+    col=$green; [ "$left" -le 10 ] && col=$amber
+    parts+=("$(C "$dim" "cache ")$(C "$col" "${left}m")")
+  fi
+elif [ "$cw" = "false" ] && [ "$seen" = "true" ]; then
+  rc=$(get '.prompt_cache.recache_tokens_if_cold')
+  seg="$(C "$red" "cache soğuk")"
+  [ -n "$rc" ] && seg+="$(C "$dim" " ↻$(fmt_tokens "${rc%.*}")")"
+  parts+=("$seg")
+fi
+
+# Open pull request for this branch
+prn=$(get '.pr.number')
+if [ -n "$prn" ]; then
+  st=$(get '.pr.review_state'); col=$cyan
+  case "$st" in approved) col=$green;; changes_requested) col=$red;; esac
+  parts+=("$(C "$col" "PR #$prn")")
+fi
+
 # Rate limits
 r=$(get '.rate_limits.five_hour.used_percentage')
 if [ -n "$r" ]; then r=${r%.*}; parts+=("$(C "$dim" "5h ")$(C "$(heat "$r")" "${r}%")"); fi

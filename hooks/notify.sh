@@ -1,0 +1,25 @@
+#!/bin/bash
+# Claude Code macOS notifications for Apple Terminal.
+# Stop: notifies only when Terminal is not the frontmost app.
+# Notification (permission_prompt): always notifies.
+input=$(cat)
+event=$(jq -r '.hook_event_name // empty' <<<"$input")
+proj=$(basename "$(jq -r '.cwd // empty' <<<"$input")")
+
+front=$(lsappinfo info -only bundleid "$(lsappinfo front)" 2>/dev/null | sed -n 's/.*bundleID="\(.*\)".*/\1/p')
+
+case "$event" in
+  Stop)
+    [ "$front" = "com.apple.Terminal" ] && exit 0
+    msg=$(jq -r '.last_assistant_message // "İş bitti."' <<<"$input" | tr '\n' ' ' | sed 's/[*`#]//g' | cut -c1-140)
+    title="✅ Claude bitirdi · $proj"; sound="Glass" ;;
+  Notification)
+    msg=$(jq -r '.message // "Claude seni bekliyor."' <<<"$input")
+    title="🔔 Claude izin istiyor · $proj"; sound="Ping" ;;
+  *) exit 0 ;;
+esac
+
+osascript -e 'on run argv
+  display notification (item 1 of argv) with title (item 2 of argv) sound name (item 3 of argv)
+end run' -- "$msg" "$title" "$sound" >/dev/null 2>&1
+exit 0
